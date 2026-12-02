@@ -81,7 +81,6 @@ fn main() {
             );
             println!("cargo:rustc-link-search=native={swift_lib_path}");
             println!("cargo:rustc-link-search=framework={sdk_framework_path}");
-            println!("cargo:rustc-link-arg=-Wl,-rpath,{swift_lib_path}");
         }
     }
 }

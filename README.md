@@ -25,6 +25,20 @@ See [`COVERAGE.md`](COVERAGE.md) for the detailed surface map.
 - macOS 12 or newer. APIs from newer releases are checked at runtime and return an error naming the required macOS version on older systems.
 - Camera and microphone capture need the user's consent. Check `CaptureDevice::authorization_status` and call `CaptureDevice::request_access` before creating device inputs. An app bundle must declare `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` in its `Info.plist`; without them macOS terminates the process when access is requested. Command-line tools are attributed to the app that launched them, such as the terminal.
 
+Build an `x86_64` macOS binary with a deployment target of macOS 12.0 or later. Rust builds
+`x86_64` macOS binaries for macOS 10.12 by default. With that target, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswiftCore.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=12.0` in the
+environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "12.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Installation
 
 ```toml
