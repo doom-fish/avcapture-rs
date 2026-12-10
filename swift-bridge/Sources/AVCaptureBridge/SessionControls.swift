@@ -2,8 +2,8 @@ import AVFoundation
 import Foundation
 import ObjectiveC
 
-private var sessionControlsDelegateRegistrationKey: UInt8 = 0
-private var sessionDeferredStartDelegateRegistrationKey: UInt8 = 0
+private nonisolated(unsafe) var sessionControlsDelegateRegistrationKey: UInt8 = 0
+private nonisolated(unsafe) var sessionDeferredStartDelegateRegistrationKey: UInt8 = 0
 
 struct CaptureSessionExtendedInfoPayload: Codable {
     let sessionPreset: String

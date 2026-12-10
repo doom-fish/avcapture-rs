@@ -43,14 +43,14 @@ after you set it.
 
 ```toml
 [dependencies]
-avcapture = "0.7"
+avcapture = "0.8"
 ```
 
 Enable executor-agnostic async future/stream adapters with:
 
 ```toml
 [dependencies]
-avcapture = { version = "0.7", features = ["async"] }
+avcapture = { version = "0.8", features = ["async"] }
 ```
 
 ## Async API
